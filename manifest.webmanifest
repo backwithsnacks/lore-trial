@@ -1,0 +1,26 @@
+{
+  "id": "/lore-trial/",
+  "name": "lore · trial",
+  "short_name": "lore · trial",
+  "description": "A 24-hour trial of lore: tick off your tasks, write your story.",
+  "start_url": "/lore-trial/",
+  "scope": "/lore-trial/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f6f1e7",
+  "theme_color": "#6c4bd6",
+  "icons": [
+    { "src": "/lore-trial/trial-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/lore-trial/trial-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/lore-trial/trial-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Add a daily task", "short_name": "Daily task", "url": "/lore-trial/?add=daily", "icons": [{ "src": "/lore-trial/add-daily.png", "sizes": "96x96", "type": "image/png" }] },
+    { "name": "Add a to-do", "short_name": "To-do", "url": "/lore-trial/?add=once", "icons": [{ "src": "/lore-trial/add-todo.png", "sizes": "96x96", "type": "image/png" }] }
+  ],
+  "lang": "en",
+  "dir": "ltr",
+  "display_override": ["standalone", "minimal-ui"],
+  "categories": ["productivity", "lifestyle"],
+  "prefer_related_applications": false
+}
