@@ -3,7 +3,7 @@
 window.PATHWAY_TRIAL = {
   // Your PUBLIC key from tools/make-link.html. Public means it is safe for anyone to see.
   // The PRIVATE key stays on your laptop and is never put here.
-  publicKey: 'BDWRoqQii_oJkrNPiJd7xnlhwf_LItdaskcRAYBDHI8VpzY_CD2_Wmwh-UNklz2zRQsZ9N52dheKjAbeuIBdxRE',
+  publicKey: 'BApu-zsmpft-cZ770wCYgom0HLA1uJyZqQSXGtjb1rcHuBdS5naCJrG1RN5Vvz53zQ12S5m0cVqcG5qqkaSDlts',
 
   // Your Google Form link. To fill in the reviewer's name automatically, use the form's
   // "Get pre-filled link", type REVIEWER_NAME in the name question, and paste that link here.
