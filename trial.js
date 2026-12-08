@@ -1,4 +1,4 @@
-// lore · trial: the 24-hour trial check.
+// pathway · trial: the 24-hour trial check.
 //
 // Runs before anything else. The app's own scripts are only started once the trial link is valid.
 //
@@ -19,7 +19,7 @@
   'use strict';
 
   const CFG = window.LORE_TRIAL || {};
-  const V = 't1';
+  const V = 't2';
   const K = { token: 'loreTrial_token', clock: 'loreTrial_clock', burned: 'loreTrial_burned' };
   const HOUR = 3600 * 1000;
   const OFFLINE_MAX = HOUR;          // offline use allowed for 1 hour after the last online check
@@ -187,19 +187,19 @@
     gate.id = 'trialGate';
     gate.setAttribute('role', 'main');
     const card = el('div', 'tg-card');
-    const logo = el('p', 'tg-logo'); logo.innerHTML = 'lore <span class="trial-tag">· trial</span>';
+    const logo = el('p', 'tg-logo'); logo.innerHTML = 'pathway <span class="trial-tag">· trial</span>';
     card.append(logo);
     if (kind === 'expired') {
       card.append(art('happy', true),
         el('h1', '', 'Your 24-hour trial has ended 💛'),
-        el('p', 'tg-text', 'Thanks for trying lore!'),
+        el('p', 'tg-text', 'Thanks for trying pathway!'),
         el('p', 'tg-text small', 'What did you love? What was confusing? Your feedback really helps.'),
         feedbackLink('tg-big', '💬 Give feedback', opts.name));
       if (opts.offline) card.append(el('p', 'tg-text small', 'If you think this is a mistake, connect to the internet and open the app again.'));
     } else if (kind === 'offline') {
       card.append(art('sleepy'),
         el('h1', '', 'Connect to the internet to continue your trial.'),
-        el('p', 'tg-text', opts.tampered ? 'Your phone’s clock changed, so lore needs to check the real time online.' : 'lore checks the time online every now and then to keep your 24-hour trial fair.'));
+        el('p', 'tg-text', opts.tampered ? 'Your phone’s clock changed, so pathway needs to check the real time online.' : 'pathway checks the time online every now and then to keep your 24-hour trial fair.'));
       const b = el('button', 'tg-big', 'Try again');
       b.type = 'button';
       b.addEventListener('click', () => location.reload());

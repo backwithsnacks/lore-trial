@@ -1,13 +1,13 @@
-// lore · trial offline helper. Separate from the real Lore app on purpose:
+// pathway · trial offline helper. Separate from the real Lore app on purpose:
 // - it only controls /lore-trial/ (the real app's helper only controls /tasks/),
 // - its saved files use the "loreTrial_" names, and it only ever deletes its own old "loreTrial_v…" copies.
 // (The real app's helper deletes old caches starting with "lore-", "dayzy-" or "folio-", so none of ours start that way.)
 // It never sends your journal anywhere.
-const VERSION = 't1';
+const VERSION = 't2';
 const CACHE = 'loreTrial_v' + VERSION;
 const SETTINGS = 'loreTrial_settings';
-const FILES = ['./', 'index.html', 'style.css?v=t1', 'trial.css?v=t1', 'trial-config.js?v=t1', 'trial.js?v=t1', 'art.js?v=t1', 'mascots.js?v=t1',
-  'config.js?v=t1', 'progress.js?v=t1', 'vault.js?v=t1', 'app.js?v=t1', 'create.js?v=t1',
+const FILES = ['./', 'index.html', 'style.css?v=t2', 'trial.css?v=t2', 'trial-config.js?v=t2', 'trial.js?v=t2', 'art.js?v=t2', 'mascots.js?v=t2',
+  'config.js?v=t2', 'progress.js?v=t2', 'vault.js?v=t2', 'app.js?v=t2', 'create.js?v=t2',
   'manifest.webmanifest', 'trial-192.png', 'trial-512.png', 'trial-maskable.png', 'trial-180.png', 'badge.png'];
 
 self.addEventListener('install', (e) => {
@@ -61,7 +61,7 @@ async function showProgress(pop = false) {
   const s = await readJSON('snapshot', null);
   if (!s || !(s.enabled || (pop && s.hourly))) {
     // A push always has to show something (phones require it).
-    if (pop) await self.registration.showNotification('lore · trial: quick check-in ✍️', { body: 'How’s your day going? Tick a task or write a line.', tag: 'progress', icon: 'trial-192.png', badge: 'badge.png' });
+    if (pop) await self.registration.showNotification('pathway · trial: quick check-in ✍️', { body: 'How’s your day going? Tick a task or write a line.', tag: 'progress', icon: 'trial-192.png', badge: 'badge.png' });
     return;
   }
   const today = todayKey();

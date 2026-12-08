@@ -1,13 +1,13 @@
-# lore · trial
+# pathway · trial
 
-A 24-hour trial copy of the lore journal app, for reviewers. Live at **https://backwithsnacks.github.io/lore-trial/**.
+A 24-hour trial copy of the pathway journal app, for reviewers. Live at **https://backwithsnacks.github.io/lore-trial/**.
 
 It is a separate app from the real one (https://backwithsnacks.github.io/tasks/):
 
 - Its own storage: every saved item starts with `loreTrial_` (localStorage keys, the `loreTrial_media` IndexedDB database
   and the `loreTrial_v…` / `loreTrial_settings` caches). It never reads, changes or deletes the real app's data.
 - Its own offline helper (`sw.js`), which only controls `/lore-trial/`.
-- Its own name (“lore · trial”), purple colour and an icon with a TRIAL badge.
+- Its own name (“pathway · trial”), purple colour and an icon with a TRIAL badge.
 - No developer tools.
 
 ## How the 24-hour links work

@@ -1,4 +1,4 @@
-// lore · trial settings. This is the ONLY file you need to change (on github.com: open this file, tap the ✏️ pencil).
+// pathway · trial settings. This is the ONLY file you need to change (on github.com: open this file, tap the ✏️ pencil).
 // tools/make-link.html (on your own laptop) shows the exact text to paste here.
 window.LORE_TRIAL = {
   // Your PUBLIC key from tools/make-link.html. Public means it is safe for anyone to see.

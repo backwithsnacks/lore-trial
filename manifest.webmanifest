@@ -1,8 +1,8 @@
 {
   "id": "/lore-trial/",
-  "name": "lore · trial",
-  "short_name": "lore · trial",
-  "description": "A 24-hour trial of lore: tick off your tasks, write your story.",
+  "name": "pathway · trial",
+  "short_name": "pathway · trial",
+  "description": "A 24-hour trial of pathway: tick off your tasks, write your story.",
   "start_url": "/lore-trial/",
   "scope": "/lore-trial/",
   "display": "standalone",

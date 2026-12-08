@@ -1082,9 +1082,9 @@
     $('notifNames').checked = !!state.notifyNames && !Vault.on;
     $('notifNames').disabled = Vault.on;
     const platform = isIOSDevice
-      ? 'iPhone: works only when lore · trial is added to your Home Screen (iOS 16.4+). It shows as a normal notification. Web apps can’t use the lock-screen Live Activity or Dynamic Island.'
-      : 'Android: stays in your notification bar while lore · trial is installed or open in Chrome, and updates as you go. You can still swipe it away.';
-    if (!canNotify()) { btn.disabled = true; st.textContent = (isIOSDevice ? 'Add lore · trial to your Home Screen first (Settings → Install the app). ' : 'This browser can’t show notifications. ') + platform; return; }
+      ? 'iPhone: works only when pathway · trial is added to your Home Screen (iOS 16.4+). It shows as a normal notification. Web apps can’t use the lock-screen Live Activity or Dynamic Island.'
+      : 'Android: stays in your notification bar while pathway · trial is installed or open in Chrome, and updates as you go. You can still swipe it away.';
+    if (!canNotify()) { btn.disabled = true; st.textContent = (isIOSDevice ? 'Add pathway · trial to your Home Screen first (Settings → Install the app). ' : 'This browser can’t show notifications. ') + platform; return; }
     const on = state.notify && Notification.permission === 'granted';
     btn.disabled = false;
     btn.textContent = on ? '🔕 Turn off' : '🔔 Turn on';
@@ -1118,7 +1118,7 @@
     $('hourlyFrom').value = String(h.from); $('hourlyTo').value = String(h.to);
     $('hourlyBtn').textContent = h.on ? '🔕 Turn off hourly' : '⏰ Turn on hourly';
     let msg;
-    if (!canPush()) msg = isIOSDevice ? 'On iPhone, first add lore · trial to your Home Screen (Settings → Install the app), then open it from there.' : 'This browser can’t do this. Try Chrome.';
+    if (!canPush()) msg = isIOSDevice ? 'On iPhone, first add pathway · trial to your Home Screen (Settings → Install the app), then open it from there.' : 'This browser can’t do this. Try Chrome.';
     else if (Notification.permission === 'denied') msg = 'Notifications are blocked for this app. Allow them in your phone’s settings.';
     else if (!h.on) msg = 'Off.';
     else if (hasPushServer()) msg = `On: every hour from ${hourLabel(h.from)} until ${hourLabel(h.to)}, even when the app is closed.`;
@@ -2221,7 +2221,7 @@
     const blob = new Blob([text], { type: 'application/json' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = `lore-trial-backup-${dayKey()}.json`;
+    a.download = `pathway-trial-backup-${dayKey()}.json`;
     document.body.append(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   });
@@ -2396,19 +2396,19 @@
   }
 
   // ================= INSTALL AS AN APP (PWA) =================
-  const APP_VERSION = 'trial-1 (based on Lore 8)';
+  const APP_VERSION = 'trial-2';
   $('appVersion').textContent = APP_VERSION;
   const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   let installEvent = null;
   window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); installEvent = e; renderInstall(); });
-  window.addEventListener('appinstalled', () => { installEvent = null; renderInstall(); toast('📲 lore · trial is installed! Find it on your home screen.'); });
+  window.addEventListener('appinstalled', () => { installEvent = null; renderInstall(); toast('📲 pathway · trial is installed! Find it on your home screen.'); });
   function renderInstall() {
     const installed = isStandalone();
     const dismissed = prefs().installDismissed;
     // Only offer installing after a mascot is picked, so the app icon is the right one from the start.
     $('installBanner').hidden = installed || !!dismissed || !prefs().onboarded || !(installEvent || isIOS);
     $('installState').textContent = installed ? '✓ You’re using the installed app.'
-      : installEvent ? 'Tap below to add lore · trial to your home screen.'
+      : installEvent ? 'Tap below to add pathway · trial to your home screen.'
         : isIOS ? 'On iPhone, apps like this are added from Safari’s Share menu. Tap below for the steps.'
           : 'Use your browser menu to install, tap below for the steps.';
     $('installBtn2').hidden = installed;

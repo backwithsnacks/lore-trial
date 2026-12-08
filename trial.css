@@ -1,4 +1,4 @@
-/* lore · trial: banner, feedback button and trial screens. */
+/* pathway · trial: banner, feedback button and trial screens. */
 :root { --trial: #6c4bd6; --trial-2: #ff5c8a; --tb: 0px; }
 
 /* Until the link is checked, nothing of the app shows. On a trial screen, only the screen shows. */
