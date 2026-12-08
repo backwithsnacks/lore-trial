@@ -1,13 +1,13 @@
-// pathway · trial offline helper. Separate from the real Lore app on purpose:
-// - it only controls /lore-trial/ (the real app's helper only controls /tasks/),
-// - its saved files use the "loreTrial_" names, and it only ever deletes its own old "loreTrial_v…" copies.
+// pathway · trial offline helper. Separate from the real pathway app on purpose:
+// - it only controls /pathway-trial/ (the real app's helper only controls /tasks/),
+// - its saved files use the "pathwayTrial_" names, and it only ever deletes its own old copies ("pathwayTrial_v…", and "loreTrial_…" from before the rename).
 // (The real app's helper deletes old caches starting with "lore-", "dayzy-" or "folio-", so none of ours start that way.)
 // It never sends your journal anywhere.
-const VERSION = 't2';
-const CACHE = 'loreTrial_v' + VERSION;
-const SETTINGS = 'loreTrial_settings';
-const FILES = ['./', 'index.html', 'style.css?v=t2', 'trial.css?v=t2', 'trial-config.js?v=t2', 'trial.js?v=t2', 'art.js?v=t2', 'mascots.js?v=t2',
-  'config.js?v=t2', 'progress.js?v=t2', 'vault.js?v=t2', 'app.js?v=t2', 'create.js?v=t2',
+const VERSION = 't3';
+const CACHE = 'pathwayTrial_v' + VERSION;
+const SETTINGS = 'pathwayTrial_settings';
+const FILES = ['./', 'index.html', 'style.css?v=t3', 'trial.css?v=t3', 'trial-config.js?v=t3', 'trial.js?v=t3', 'art.js?v=t3', 'mascots.js?v=t3',
+  'config.js?v=t3', 'progress.js?v=t3', 'vault.js?v=t3', 'app.js?v=t3', 'create.js?v=t3',
   'manifest.webmanifest', 'trial-192.png', 'trial-512.png', 'trial-maskable.png', 'trial-180.png', 'badge.png'];
 
 self.addEventListener('install', (e) => {
@@ -19,7 +19,7 @@ self.addEventListener('install', (e) => {
 self.addEventListener('activate', (e) => {
   e.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k.startsWith('loreTrial_v') && k !== CACHE).map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(keys.filter((k) => ((k.startsWith('pathwayTrial_v') && k !== CACHE) || k.startsWith('loreTrial_'))).map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
@@ -38,7 +38,7 @@ async function manifestFor(request) {
   if (!res) return Response.error();
   const m = await res.json();
   const t = new URL(request.url).searchParams.get('t');
-  if (t && /^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/.test(t)) m.start_url = '/lore-trial/?t=' + t;
+  if (t && /^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/.test(t)) m.start_url = '/pathway-trial/?t=' + t;
   return new Response(JSON.stringify(m), { headers: { 'Content-Type': 'application/manifest+json' } });
 }
 

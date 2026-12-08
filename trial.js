@@ -3,7 +3,7 @@
 // Runs before anything else. The app's own scripts are only started once the trial link is valid.
 //
 // How it works:
-// - Each reviewer gets a link like  …/lore-trial/#t=<token>.<signature>
+// - Each reviewer gets a link like  …/pathway-trial/#t=<token>.<signature>
 //   The token holds { name, id, createdAt, expiresAt } and is signed (ECDSA P-256) on the owner's laptop
 //   by tools/make-link.html. Only the PUBLIC key is in this app (trial-config.js), so nobody can make or
 //   change a link: a changed link no longer matches its signature.
@@ -13,14 +13,14 @@
 //   That hour is measured so that turning the phone's clock back doesn't help (see estimate()).
 // - A token that has expired once is remembered on this phone and never accepted again.
 //
-// Everything this file stores uses the "loreTrial_" prefix, so it never touches the real Lore app,
+// Everything this file stores uses the "pathwayTrial_" prefix, so it never touches the real pathway app,
 // which lives on the same website (backwithsnacks.github.io/tasks/).
 (() => {
   'use strict';
 
-  const CFG = window.LORE_TRIAL || {};
-  const V = 't2';
-  const K = { token: 'loreTrial_token', clock: 'loreTrial_clock', burned: 'loreTrial_burned' };
+  const CFG = window.PATHWAY_TRIAL || {};
+  const V = 't3';
+  const K = { token: 'pathwayTrial_token', clock: 'pathwayTrial_clock', burned: 'pathwayTrial_burned' };
   const HOUR = 3600 * 1000;
   const OFFLINE_MAX = HOUR;          // offline use allowed for 1 hour after the last online check
   const CLOCK_SLACK = 2 * 60 * 1000; // the phone clock may wobble this much before we call it "moved back"
@@ -168,14 +168,14 @@
   // ---------- screens ----------
   function mascotForScreen() {
     try {
-      const s = JSON.parse(localStorage.getItem('loreTrial_v1'));
+      const s = JSON.parse(localStorage.getItem('pathwayTrial_v1'));
       if (s && window.MASCOTS && window.MASCOTS[s.mascot]) return s.mascot;
     } catch (e) { /* locked or empty */ }
     return 'sprout';
   }
   function art(mood, wave) {
     const box = el('div', 'tg-art' + (wave ? ' wave' : ''));
-    try { if (window.LoreArt) box.innerHTML = window.LoreArt.svg(mascotForScreen(), 2, { mood }); } catch (e) { /* art is optional */ }
+    try { if (window.PathwayArt) box.innerHTML = window.PathwayArt.svg(mascotForScreen(), 2, { mood }); } catch (e) { /* art is optional */ }
     if (!box.innerHTML) box.textContent = '📔';
     if (wave) { const w = el('span', 'tg-wave', '👋'); w.setAttribute('aria-hidden', 'true'); box.append(w); }
     return box;
@@ -297,7 +297,7 @@
     const link = $('manifestLink');
     if (link && currentToken) link.href = 'manifest.webmanifest?t=' + encodeURIComponent(currentToken);
   }
-  window.LoreTrial = { syncManifest, get name() { return currentName; } };
+  window.PathwayTrial = { syncManifest, get name() { return currentName; } };
   let currentName = '';
 
   // ---------- start ----------

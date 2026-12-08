@@ -1,4 +1,4 @@
-// Lore progression: XP, levels, life stages and personal leagues.
+// pathway progression: XP, levels, life stages and personal leagues.
 // All the numbers live in CONFIG so they're easy to tweak. Nothing here touches the internet.
 (function (root) {
   'use strict';
@@ -109,5 +109,5 @@
     return w;
   }
 
-  root.LoreProgress = { CONFIG, xpForLevel, levelInfo, xpToStart, stageIndex, stageInfo, leagueIndex, leagueInfo, streakBonus, migratePet, weekKey, weekTotals };
+  root.PathwayProgress = { CONFIG, xpForLevel, levelInfo, xpToStart, stageIndex, stageInfo, leagueIndex, leagueInfo, streakBonus, migratePet, weekKey, weekTotals };
 })(typeof window !== 'undefined' ? window : globalThis);

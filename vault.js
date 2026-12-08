@@ -11,7 +11,7 @@
 (() => {
   'use strict';
 
-  const CFG_KEY = 'loreTrial_lock';
+  const CFG_KEY = 'pathwayTrial_lock';
   const enc = new TextEncoder(), dec = new TextDecoder();
   const rand = (n) => crypto.getRandomValues(new Uint8Array(n));
   const b64 = (buf) => { const a = new Uint8Array(buf); let s = ''; for (let i = 0; i < a.length; i += 0x8000) s += String.fromCharCode(...a.subarray(i, i + 0x8000)); return btoa(s); };

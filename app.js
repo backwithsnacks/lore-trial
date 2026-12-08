@@ -4,12 +4,12 @@
   // Text data lives in localStorage; photos, videos and custom stickers in IndexedDB.
   // When the lock is on (see vault.js) both are stored scrambled.
   // Nothing in this file talks to the internet.
-  const KEY = 'loreTrial_v1';
-  const ENC_KEY = 'loreTrial_v1-enc';
-  const PREFS_KEY = 'loreTrial_prefs';
+  const KEY = 'pathwayTrial_v1';
+  const ENC_KEY = 'pathwayTrial_v1-enc';
+  const PREFS_KEY = 'pathwayTrial_prefs';
   const Vault = window.Vault;
   const MASCOTS = window.MASCOTS;
-  const P = window.LoreProgress;
+  const P = window.PathwayProgress;
 
   const MOODS = [
     { id: 'slay', e: '🤩', label: 'slay', c: '#ffb703' },
@@ -115,7 +115,7 @@
       const s = JSON.parse(localStorage.getItem(KEY));
       if (s && Array.isArray(s.tasks)) return upgrade(s);
     } catch (e) { /* fall through */ }
-    // Trial: never reads any other app's storage (the real Lore lives on the same website).
+    // Trial: never reads any other app's storage (the real pathway app lives on the same website).
     return fresh();
   }
 
@@ -168,7 +168,7 @@
     // instead of hanging, and the next try opens it again.
     const open = () => dbp || (dbp = new Promise((res, rej) => {
       let r;
-      try { r = indexedDB.open('loreTrial_media', 1); } catch (e) { rej(Object.assign(new Error('storage'), { code: 'storage' })); return; }
+      try { r = indexedDB.open('pathwayTrial_media', 1); } catch (e) { rej(Object.assign(new Error('storage'), { code: 'storage' })); return; }
       r.onupgradeneeded = () => r.result.createObjectStore('blobs');
       r.onsuccess = () => res(r.result);
       r.onerror = () => rej(Object.assign(new Error('storage'), { code: 'storage' }));
@@ -484,7 +484,7 @@
   }
 
   // ---------- Buddy: mascot or your own photo, with XP, levels, life stages and leagues ----------
-  // All the numbers are in progress.js (LoreProgress.CONFIG).
+  // All the numbers are in progress.js (PathwayProgress.CONFIG).
   const levelInfo = (xp) => P.levelInfo(xp);
   const stageInfo = (lvl) => P.stageInfo(lvl);
   const clamp = (n) => Math.max(0, Math.min(100, n));
@@ -558,7 +558,7 @@
     card.append(s); setTimeout(() => s.remove(), 1300);
   }
   // Shows the buddy (your photo, or the mascot at your current life stage) in a box. Used for the logo and settings.
-  const Art = window.LoreArt;
+  const Art = window.PathwayArt;
   const curStage = () => stageInfo(levelInfo(state.pet.xp).lvl);
   function mascotSvg(id = state.mascot, mood = 'happy', stage) {
     const st = curStage();
@@ -988,7 +988,7 @@
   // ---------- Live progress notification (from Little Tasks) ----------
   // Shown by the phone itself. The page leaves a small snapshot for the offline helper (sw.js).
   // With the lock on, task names are never put in the snapshot.
-  const NOTE_CACHE = 'loreTrial_settings';
+  const NOTE_CACHE = 'pathwayTrial_settings';
   const canNotify = () => 'Notification' in window && 'serviceWorker' in navigator && 'caches' in window;
   let notifyTimer = null;
   function scheduleNotify() { clearTimeout(notifyTimer); notifyTimer = setTimeout(updateNotification, 400); }
@@ -1102,7 +1102,7 @@
   // Phones only let a web app pop a notification while it's closed if a server "wakes" it (a push).
   // Our push server (push-server/) sends an empty push once an hour between the hours you choose.
   // It only knows your phone's push address, your time zone and those hours. Never your tasks.
-  const CFG = window.LORE_CONFIG || {};
+  const CFG = window.PATHWAY_CONFIG || {};
   const isIOSDevice = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   const isStandalone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
   const hasPushServer = () => !!(CFG.pushServer && CFG.vapidPublicKey);
@@ -1177,7 +1177,7 @@
   // Tells the offline helper which mascot to use for the home screen icon.
   function syncIcon() {
     // Trial: the icon always stays the purple "TRIAL" one, so nobody mixes it up with the real app.
-    if (window.LoreTrial) window.LoreTrial.syncManifest();
+    if (window.PathwayTrial) window.PathwayTrial.syncManifest();
   }
 
   // ================= JOURNAL CALENDAR =================
@@ -2396,7 +2396,7 @@
   }
 
   // ================= INSTALL AS AN APP (PWA) =================
-  const APP_VERSION = 'trial-2';
+  const APP_VERSION = 'trial-3';
   $('appVersion').textContent = APP_VERSION;
   const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   let installEvent = null;
